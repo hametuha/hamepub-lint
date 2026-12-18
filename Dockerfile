@@ -26,7 +26,7 @@ COPY app app
 RUN composer dump-autoload --no-dev --optimize
 
 # ---- Runtime
-FROM php:8.5-apache@sha256:256c25149bca6639f538ece3c5dda90684409227dec546b87ca174950569b8f1 AS base
+FROM php:8.5-apache@sha256:6ca5dd111f408dd41ed4e1a4084243ef4d546437e014ede5a63d9b31d0e3cc93 AS base
 COPY --from=jre /opt/java/openjdk /opt/java/openjdk
 ENV JAVA_HOME=/opt/java/openjdk \
     PATH="/opt/java/openjdk/bin:${PATH}" \

@@ -4,13 +4,13 @@ version: 2
 updates:
   # Dockerfile のベースイメージ（PHP、Java、Debian、Composer）。ダイジェストで固定しているので、
   # 上流がセキュリティ修正で作り直すたびに PR が来る。
+  # セキュリティ修正を早く入れるため毎日確認する（週 1 だと公開から本番まで最大 8 日かかった）。
   # 自動マージに乗せるのは digest とパッチの更新だけにする。PHP 8.5→8.6 のようなマイナー以上の更新は
   # 拡張の有無など互換性の確認が要るので、手で Dockerfile のタグを書き換えて上げる。
   - package-ecosystem: docker
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: daily
       time: "06:00"
       timezone: Asia/Tokyo
     ignore:
