@@ -9,7 +9,7 @@ FROM composer:2@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59
 FROM eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a AS jre
 
 # ---- ePubCheck jars
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS epubcheck
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS epubcheck
 ARG EPUBCHECK_VERSIONS
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl unzip \
